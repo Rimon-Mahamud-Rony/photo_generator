@@ -3,143 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>মোবাইল কোর্ট ফটোকার্ড জেনারেটর</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>মোবাইল কোর্ট ফটো জেনারেটর</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<style>
-  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-  body { font-family:'Noto Sans Bengali', sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
-  .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 2px; padding: 8px 10px; background: #fff; color: #0f172a; font-size: 15px; }
-  .field:focus { outline: 2px solid #3b82f6; border-color: transparent; }
-  .lbl { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #334155; }
-  .th-red    { --c1:#c8102e; --dk:69,10,10; --lt:#fee2e2; --on1:#fff; --ac:#fecaca; }
-  .th-green  { --c1:#0a7d3e; --dk:4,40,22;  --lt:#dcfce7; --on1:#fff; --ac:#bbf7d0; }
-  .th-yellow { --c1:#f5b800; --dk:60,38,4;  --lt:#fef3c7; --on1:#2a1a00; --ac:#fde68a; }
-  .tbtn { flex: 1; border: 2px solid #e2e8f0; border-radius: 0px; padding: 8px 4px; background: #fff; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: #0f172a; }
-  .tbtn.on { border-color: #0f172a; box-shadow: 0 0 0 2px #0f172a22; }
-  .dot { width: 16px; height: 16px; border-radius: 2%; }
-  #card { width: 1080px; height: 1350px; position: relative; overflow: hidden; font-family: 'Noto Sans Bengali', sans-serif; background: rgb(var(--dk)); }
-  .pre { white-space: pre-line; }
-  @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #e2e8f0; } .lbl { color: #cbd5e1; } }
-</style>
 </head>
-<body>
-  <header class="sticky top-0 z-20 h-[72px] flex items-center justify-between px-4 lg:px-6 bg-white text-slate-900 border-b border-slate-200 shadow-sm w-full">
+<body class="font-['Noto_Serif_Bengali',serif] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]">
+
+<!-- অ্যাপ হেডার -->
+<header class="sticky top-0 z-20 h-[72px] flex items-center justify-between px-4 lg:px-6 bg-white border-b border-slate-200 shadow-sm">
   <div class="flex items-center gap-3 min-w-0">
+    <div class="shrink-0 w-[5px] h-[34px] bg-green-600"></div>
     <div class="min-w-0">
-      <div class="text-base sm:text-xl font-bold leading-tight truncate">মোবাইল কোর্ট ফটো জেনারেটর</div>
-      <div class="hidden sm:block text-xs text-slate-400 truncate">জেলা প্রশাসন, টাঙ্গাইল এর মোবাইল কোর্ট কার্যক্রম প্রচারের ফটোকার্ড তৈরির টুল</div>
+      <div class="text-lg sm:text-xl font-bold leading-tight truncate">মোবাইল কোর্ট ফটো জেনারেটর</div>
+      <div class="hidden sm:block text-xs text-slate-500 truncate">সরকারি মোবাইল কোর্ট কার্যক্রম প্রচারের ফটোকার্ড তৈরির টুল</div>
     </div>
   </div>
-  <div class="text-xs text-slate-500 shrink-0 ml-3">
-    <a href="https://github.com/rimon-mahamud-rony" target="_blank" class="hover:bg-green-100 border-b border-green-600 p-[1px] rounded-0">Developed by <span class="text-green-500">Rimon</span></a>
-  </div>
+  <button id="devBtn" class="text-xs sm:text-sm text-slate-500 hover:text-slate-900 shrink-0 ml-3">Developed by <span class="font-semibold text-slate-900 underline">আপনার নাম</span></button>
 </header>
-<div class="grid lg:grid-cols-[620px_1fr] min-h-screen">
+
+<!-- ডেভেলপার তথ্যের ছোট মডাল -->
+<div id="devModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4">
+  <div class="w-full max-w-[340px] bg-white border-t-4 border-green-600 p-5 shadow-xl">
+    <div class="flex items-start justify-between">
+      <div>
+        <div class="text-xs text-slate-500">Developed by</div>
+        <div class="text-lg font-bold"></div>
+        <div class="text-sm text-slate-600">পদবি, প্রতিষ্ঠানের নাম</div>
+      </div>
+      <button id="devClose" class="text-2xl leading-none text-slate-500 hover:text-slate-900">×</button>
+    </div>
+    <div class="mt-4 pt-3 border-t border-slate-200 space-y-2 text-sm">
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">মোবাইল</span><span>01XXXXXXXXX</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ইমেইল</span><span>example@email.com</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ওয়েবসাইট</span><span>www.example.com</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-[440px_1fr] min-h-[calc(100vh-72px)]">
+
   <!-- বাম প্যানেল: ইনপুট -->
-  <aside class="bg-white text-slate-900 p-5 lg:h-screen lg:overflow-y-auto lg:sticky lg:top-0 border-r border-slate-200">
-    <h1 class="text-xl font-bold">মোবাইল কোর্ট ফটোকার্ড</h1>
-    <p class="text-sm text-slate-500 sm:hidden">তথ্য দিন, নিচে লাইভ প্রিভিউ দেখুন।</p>
-    <p class="text-sm text-slate-500 hidden sm:block">তথ্য দিন, ডানে লাইভ প্রিভিউ দেখুন।</p>
+  <aside class="bg-white p-5 lg:h-[calc(100vh-72px)] lg:overflow-y-auto lg:sticky lg:top-[72px] border-r border-slate-200">
 
-    <span class="lbl">থিম</span>
-    <div class="flex gap-2" id="themes">
-      <button class="tbtn" data-t="red"><span class="dot" style="background:#c8102e"></span>রেড-ভাইব</button>
-      <button class="tbtn on" data-t="green"><span class="dot" style="background:#0a7d3e"></span>গ্রিন-ভাইব</button>
-      <button class="tbtn" data-t="yellow"><span class="dot" style="background:#f5b800"></span>ইয়োলো-ভাইব</button>
-    </div>
+    <h2 class="font-bold text-base mb-2">থিম</h2>
+    <div id="themeButtons" class="grid grid-cols-2 gap-2"></div>
+    <div id="bgUpload" class="mt-3"></div>
 
-    <span class="lbl">যে আইনে মোবাইল কোর্ট পরিচালনা করা হয়েছে</span>
-    <input class="field" id="law" value="মাদক দ্রব্য নিয়ন্ত্রন আইন ২০১৮ এর ৩৬ (০৫)">
-    <span class="lbl">তারিখ</span>
-    <input class="field" id="date" value="২৪-১১-২০২৬">
-    <span class="lbl">মোবাইল কোর্ট পরিচালনার স্থান</span>
-    <input class="field" id="place" value="দেলদুয়ার উপজেলা পরিষদ">
-    <span class="lbl">অপরাধ ও সময়/ঘটনার বর্ণনা</span>
-    <textarea class="field" id="desc" rows="5">অদ্য ২৫/১১/২০২৬ তারিখ রাত ৯:০০ ঘটিকার সময় ঘাটাইল উপজেলাধীন দেওপাড় ইউনিয়নের গজারিয়া বিলে অবৈধভাবে ট্রেজার মেশিন দিয়ে বালি ও মাটি উত্তোলনের অপরাধে।</textarea>
-    <div class="grid grid-cols-2 gap-3">
-      <div><span class="lbl">মামলার সংখ্যা</span><input class="field" id="cases" value="১"></div>
-      <div><span class="lbl">দণ্ডিত ব্যক্তি</span><input class="field" id="convicts" value="১"></div>
-    </div>
-    <span class="lbl">আসামীর নাম</span>
-    <input class="field" id="accused" value="মোঃ কামরুল ইসলাম">
-    <span class="lbl">দণ্ড</span>
-    <input class="field" id="penalty" value="১০০ টাকা ও (০৩) তিনমাসের বিনাশ্রম কারাদণ্ড">
-    <span class="lbl">ফুটার লেখা</span>
-    <input class="field" id="footer" value="জেলা প্রশাসন, টাঙ্গাইল">
+    <h2 class="font-bold text-base mt-6 mb-2 pt-4 border-t border-slate-200">১. হেডার</h2>
+    <label class="block text-sm font-semibold mb-1">তারিখ</label>
+    <input id="dateInput" value="২৪-১১-২০২৬" class="w-full border border-slate-300 px-2 py-1.5 text-sm">
+    <div id="logoUploads" class="mt-3 space-y-2"></div>
 
-    <span class="lbl">ছবি (ঐচ্ছিক)</span>
-    <div class="space-y-2 text-sm">
-      <div class="flex items-center gap-2"><span class="w-24 shrink-0">ব্যাকগ্রাউন্ড</span><input type="file" accept="image/*" data-img="bg" class="min-w-0 flex-1 text-xs"><button class="clr text-red-600 text-xs" data-clr="bg">মুছুন</button></div>
-      <div class="flex items-center gap-2"><span class="w-24 shrink-0">ফ্রেম ছবি ১</span><input type="file" accept="image/*" data-img="p1" class="min-w-0 flex-1 text-xs"><button class="clr text-red-600 text-xs" data-clr="p1">মুছুন</button></div>
-      <div class="flex items-center gap-2"><span class="w-24 shrink-0">ফ্রেম ছবি ২</span><input type="file" accept="image/*" data-img="p2" class="min-w-0 flex-1 text-xs"><button class="clr text-red-600 text-xs" data-clr="p2">মুছুন</button></div>
-    </div>
+    <h2 class="font-bold text-base mt-6 mb-2 pt-4 border-t border-slate-200">২. টেক্সট ফিল্ড</h2>
+    <p class="text-xs text-slate-500 mb-2">মান খালি রাখলে ফিল্ডটি কার্ডে আসবে না। নামের পাশের ঘরে ফন্ট সাইজ (px), নিচের রঙিন বাটনে নাম ও মান দুটির লেখার রঙ।</p>
+    <div id="fieldEditor"></div>
+    <button id="addField" class="w-full border-2 border-dashed border-slate-400 py-2 font-bold text-lg">+ নতুন ফিল্ড</button>
 
-    <button id="dl" class="mt-6 w-full rounded-xl bg-slate-900 text-white font-semibold py-3 text-base">ছবি ডাউনলোড করুন (PNG)</button>
-    <p id="msg" class="text-xs text-slate-500 mt-2 min-h-[1rem]"></p>
+    <h2 class="font-bold text-base mt-6 mb-2 pt-4 border-t border-slate-200">৩. ছবি (সর্বোচ্চ ৪টি)</h2>
+    <div id="imageUploads" class="space-y-2"></div>
+
+    <h2 class="font-bold text-base mt-6 mb-2 pt-4 border-t border-slate-200">৪. ফুটার</h2>
+    <div id="footerLogoUpload"></div>
+    <label class="block text-sm font-semibold mt-3 mb-1">ফুটার টেক্সট (প্রথম লাইন বড় দেখাবে)</label>
+    <textarea id="footerInput" rows="2" class="w-full border border-slate-300 px-2 py-1.5 text-sm">মিডিয়া সেল
+জেলা প্রশাসন, টাঙ্গাইল</textarea>
+
+    <button id="downloadBtn" class="mt-6 w-full bg-slate-900 text-white font-semibold py-3 text-base">ছবি ডাউনলোড করুন (PNG)</button>
+    <p id="statusMsg" class="text-xs text-slate-500 mt-2 min-h-[1rem]"></p>
   </aside>
 
   <!-- ডান প্যানেল: লাইভ প্রিভিউ -->
-  <main class="p-4 lg:p-6 flex items-start justify-center overflow-hidden" >
+  <main class="p-4 lg:p-6 flex items-start justify-center overflow-hidden">
     <div id="stage" class="w-full flex justify-center">
-      <div id="scaler" style="transform-origin: top center;">
-        <div id="card" class="th-red">
-          <div id="bg" class="absolute inset-0" style="background-size:cover;background-position:center;"></div>
-          <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(var(--dk),.82) 0%,rgba(var(--dk),.6) 38%,rgba(var(--dk),.94) 100%)"></div>
-          <div class="absolute top-0 left-0 right-0" style="height:14px;background:var(--c1)"></div>
+      <div id="scaler">
 
-          <div class="relative flex flex-col h-full" style="padding:52px 56px 40px;">
-            <div class="flex items-center justify-between">
-              <div style="background:var(--c1);color:var(--on1);font-size:30px;font-weight:700;padding:8px 28px;border-radius:999px;">মোবাইল কোর্ট</div>
-              <div style="background:rgba(255,255,255,.14);border:2px solid var(--ac);color:#fff;font-size:30px;font-weight:600;padding:8px 26px;border-radius:999px;" id="o-date"></div>
+        <!-- ফটোকার্ড (১০৮০ x ১৩৫০) -->
+        <div id="card" data-t="page" class="w-[1080px] h-[1350px] flex flex-col overflow-hidden relative">
+          <!-- ব্যাকগ্রাউন্ড ছবি ও তার ওপরের হালকা আবরণ (ছবি না দিলে লুকানো থাকে) -->
+          <img id="bgImage" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+          <div id="bgOverlay" data-t="page" class="hidden absolute inset-0 opacity-80"></div>
+
+          <!-- সেকশন ১: হেডার -->
+          <div class="relative px-10 pt-10 pb-6 h-[240px] flex items-center justify-between shrink-0">
+            <div id="dateChip" data-t="soft" class="absolute top-4 right-8 px-3 py-1 text-base font-semibold text-slate-900 whitespace-nowrap"></div>
+
+            <div id="logoLeft" data-t="headText" class="w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="4">
+                <path d="M50 12V86M30 86H70M18 26H82M18 26L6 58H30Z M82 26L70 58H94Z"/>
+                <circle cx="50" cy="10" r="4" fill="currentColor"/>
+              </svg>
             </div>
 
-            <div style="margin-top:34px;">
-              <div style="color:var(--ac);font-size:30px;font-weight:600;">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
-              <div style="color:#fff;font-size:70px;font-weight:700;line-height:1.2;margin-top:6px;">মোবাইল কোর্টে দণ্ড প্রদান</div>
-              <div style="width:140px;height:8px;background:var(--c1);border-radius:8px;margin-top:16px;"></div>
+            <div class="flex-1 flex flex-col items-center text-center">
+              <div data-t="headText" class="text-xl font-bold leading-snug">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+              <div data-t="dark" class="mt-3 px-6 py-1 text-lg font-semibold text-white leading-snug">জেলা ম্যাজিস্ট্রেসি কর্তৃক পরিচালিত</div>
+              <div data-t="plate" class="mt-3 px-8 py-2 text-5xl font-extrabold leading-tight whitespace-nowrap">মোবাইল কোর্ট</div>
             </div>
 
-            <div id="photos" class="flex justify-center" style="gap:34px;margin-top:24px;">
-              <div id="f1" class="hidden" style="flex:1;max-width:460px;height:270px;background:#fff;padding:10px;border-radius:6px;transform:rotate(-2.5deg);"><img id="i1" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-              <div id="f2" class="hidden" style="flex:1;max-width:460px;height:270px;background:#fff;padding:10px;border-radius:6px;transform:rotate(2.5deg);"><img id="i2" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <div id="logoRight" data-t="headText" class="w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor">
+                <g transform="rotate(-35 50 40)">
+                  <rect x="22" y="14" width="56" height="24"/>
+                  <rect x="46" y="38" width="8" height="46"/>
+                </g>
+                <rect x="12" y="88" width="52" height="7"/>
+              </svg>
             </div>
-
-            <div class="flex flex-col min-h-0" style="flex:1;margin-top:24px;background:#fff;border-radius:24px;padding:24px 36px;color:#111827;border-left:14px solid var(--c1);">
-              <div style="font-size:26px;font-weight:600;color:var(--c1);filter:brightness(.8);">প্রযোজ্য আইন</div>
-              <div id="o-law" style="font-size:34px;font-weight:700;line-height:1.3;"></div>
-
-              <div style="font-size:26px;font-weight:600;color:var(--c1);filter:brightness(.8);margin-top:14px;">স্থান</div>
-              <div id="o-place" style="font-size:32px;font-weight:600;line-height:1.3;"></div>
-
-              <div style="font-size:26px;font-weight:600;color:var(--c1);filter:brightness(.8);margin-top:14px;">অপরাধের বিবরণ</div>
-              <div id="o-desc" class="pre" style="font-size:30px;line-height:1.4;flex:1;min-height:0;overflow:hidden;"></div>
-
-              <div class="flex" style="gap:16px;margin-top:auto;padding-top:18px;">
-                <div style="background:var(--lt);border-radius:16px;padding:10px 22px;text-align:center;">
-                  <div style="font-size:24px;font-weight:600;">মামলা</div>
-                  <div id="o-cases" style="font-size:44px;font-weight:700;line-height:1.1;"></div>
-                </div>
-                <div style="background:var(--lt);border-radius:16px;padding:10px 22px;text-align:center;">
-                  <div style="font-size:24px;font-weight:600;">দণ্ডিত</div>
-                  <div id="o-convicts" style="font-size:44px;font-weight:700;line-height:1.1;"></div>
-                </div>
-                <div style="flex:1;background:var(--lt);border-radius:16px;padding:10px 22px;">
-                  <div style="font-size:24px;font-weight:600;">আসামীর নাম</div>
-                  <div id="o-accused" style="font-size:38px;font-weight:700;line-height:1.25;"></div>
-                </div>
-              </div>
-              <div style="margin-top:16px;background:var(--c1);color:var(--on1);border-radius:16px;padding:14px 26px;">
-                <span style="font-size:26px;font-weight:600;">দণ্ড: </span>
-                <span id="o-penalty" style="font-size:36px;font-weight:700;"></span>
-              </div>
-            </div>
-
-            <div id="o-footer" class="text-center" style="color:var(--ac);font-size:28px;font-weight:600;margin-top:22px;"></div>
           </div>
+          <div data-t="accent" class="relative h-2 shrink-0"></div>
+
+          <!-- সেকশন ২: টেক্সট -->
+          <div id="textSection" class="relative px-10 pt-10 pb-6 flex flex-col gap-3 shrink-0"></div>
+
+          <!-- সেকশন ৩: ছবি -->
+          <div id="imageSection" class="relative px-10 py-5 flex-1 min-h-0 hidden">
+            <div id="imageGrid" class="grid h-full gap-3"></div>
+          </div>
+
+          <!-- সেকশন ৪: ফুটার -->
+          <div class="relative mt-auto shrink-0">
+            <div data-t="accent" class="h-1"></div>
+            <div data-t="dark" class="h-[95px] flex items-center justify-center gap-4 text-white">
+              <div id="footerLogo" class="hidden w-[72px] h-[72px] items-center justify-center"></div>
+              <div id="footerDivider" class="hidden w-px h-14 bg-white"></div>
+              <div id="footerText" class="text-left"></div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -147,105 +138,351 @@
 </div>
 
 <script>
-(function () {
-  var W = 1080, H = 1350;
-  var card = document.getElementById('card');
-  var map = { law:'o-law', date:'o-date', place:'o-place', desc:'o-desc', cases:'o-cases', convicts:'o-convicts', accused:'o-accused', penalty:'o-penalty', footer:'o-footer' };
-  var theme = 'red';
-
-  function fitDesc() {
-    var d = document.getElementById('o-desc'), s = 30;
-    d.style.fontSize = s + 'px';
-    while (d.scrollHeight > d.clientHeight + 1 && s > 18) { s -= 1; d.style.fontSize = s + 'px'; }
+// ---------- থিম ----------
+// প্রতিটি রোলের (page, dark, plate...) জন্য Tailwind ক্লাস দেওয়া আছে।
+const themes = {
+  sky: {
+    label: 'আকাশী-সাদা', dot: 'bg-sky-300',
+    colors: { page: 'bg-sky-50', dark: 'bg-blue-900', plate: 'bg-red-800 text-white', accent: 'bg-red-600', soft: 'bg-sky-200', border: 'border-blue-900', headText: 'text-blue-900' }
+  },
+  red: {
+    label: 'রেড-ভাইব', dot: 'bg-red-600',
+    colors: { page: 'bg-red-50', dark: 'bg-red-900', plate: 'bg-red-600 text-white', accent: 'bg-amber-400', soft: 'bg-red-100', border: 'border-red-900', headText: 'text-red-900' }
+  },
+  green: {
+    label: 'গ্রিন-ভাইব', dot: 'bg-green-700',
+    colors: { page: 'bg-green-50', dark: 'bg-green-900', plate: 'bg-green-700 text-white', accent: 'bg-red-600', soft: 'bg-green-100', border: 'border-green-900', headText: 'text-green-900' }
+  },
+  yellow: {
+    label: 'ইয়োলো-ভাইব', dot: 'bg-yellow-400',
+    colors: { page: 'bg-yellow-50', dark: 'bg-stone-800', plate: 'bg-yellow-400 text-stone-900', accent: 'bg-stone-800', soft: 'bg-yellow-100', border: 'border-stone-800', headText: 'text-stone-900' }
   }
-  function sync(id) { document.getElementById(map[id]).textContent = document.getElementById(id).value; if (id === 'desc') fitDesc(); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc);
-  setTimeout(fitDesc, 300);
-  Object.keys(map).forEach(function (id) {
-    sync(id);
-    document.getElementById(id).addEventListener('input', function () { sync(id); });
-  });
+};
+let currentTheme = 'sky';
 
-  // থিম
-  document.querySelectorAll('#themes .tbtn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      theme = b.dataset.t;
-      card.className = 'th-' + theme;
-      document.querySelectorAll('#themes .tbtn').forEach(function (x) { x.classList.toggle('on', x === b); });
-    });
+// data-t="রোল" লেখা সব এলিমেন্টে বর্তমান থিমের ক্লাস বসায়
+function applyTheme() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const role = el.dataset.t;
+    Object.values(themes).forEach(t => el.classList.remove(...t.colors[role].split(' ')));
+    el.classList.add(...themes[currentTheme].colors[role].split(' '));
   });
+}
 
-  // ছবি
-  var bgEl = document.getElementById('bg');
-  function setImg(kind, url) {
-    if (kind === 'bg') { bgEl.style.backgroundImage = url ? 'url(' + url + ')' : 'none'; return; }
-    var n = kind === 'p1' ? '1' : '2';
-    var img = document.getElementById('i' + n), fr = document.getElementById('f' + n);
-    if (url) { img.src = url; fr.classList.remove('hidden'); } else { img.removeAttribute('src'); fr.classList.add('hidden'); }
-    fitDesc();
-  }
-  document.querySelectorAll('input[data-img]').forEach(function (inp) {
-    inp.addEventListener('change', function () {
-      var f = inp.files && inp.files[0]; if (!f) return;
-      var r = new FileReader();
-      r.onload = function () { setImg(inp.dataset.img, r.result); };
-      r.readAsDataURL(f);
-    });
+function buildThemeButtons() {
+  const box = document.getElementById('themeButtons');
+  Object.entries(themes).forEach(([key, t]) => {
+    const btn = document.createElement('button');
+    btn.className = 'flex items-center gap-2 border-2 px-3 py-2 text-sm font-semibold';
+    btn.innerHTML = `<span class="w-4 h-4 ${t.dot}"></span>${t.label}`;
+    btn.onclick = () => { currentTheme = key; applyTheme(); markActiveTheme(); };
+    btn.dataset.key = key;
+    box.appendChild(btn);
   });
-  document.querySelectorAll('.clr').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.dataset.clr; setImg(k, null);
-      document.querySelector('input[data-img="' + k + '"]').value = '';
-    });
+  markActiveTheme();
+}
+function markActiveTheme() {
+  document.querySelectorAll('#themeButtons button').forEach(b => {
+    const active = b.dataset.key === currentTheme;
+    b.classList.toggle('border-slate-900', active);
+    b.classList.toggle('border-slate-200', !active);
   });
+}
 
-  // প্রিভিউ স্কেল
-  var stage = document.getElementById('stage'), scaler = document.getElementById('scaler');
-  function fit() {
-    var avail = stage.clientWidth || (window.innerWidth - 32);
-    var s = Math.min(1, avail / W);
-    var availH = window.innerHeight - 48;
-    if (window.innerWidth >= 1024) s = Math.min(s, availH / H);
-    scaler.style.transform = 'scale(' + s + ')';
-    scaler.style.width = W + 'px';
-    scaler.style.height = (H * s) + 'px';
-    scaler.style.marginBottom = '0px';
-    scaler.dataset.s = s;
-  }
-  window.addEventListener('resize', fit); fit();
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+// ---------- ছোট সহায়ক ফাংশন ----------
+const $ = id => document.getElementById(id);
 
-  // ডাউনলোড
-  var msg = document.getElementById('msg'), btn = document.getElementById('dl');
-  function say(t) { msg.textContent = t; }
-  btn.addEventListener('click', async function () {
-    if (!window.html2canvas) { say('ইমেজ লাইব্রেরি লোড হয়নি, ইন্টারনেট সংযোগ দেখুন।'); return; }
-    btn.disabled = true; say('ছবি তৈরি হচ্ছে...');
-    try {
-      if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      fitDesc();
-      var canvas = await html2canvas(card, {
-        scale: 1, useCORS: true, backgroundColor: null, width: W, height: H, windowWidth: W + 600,
-        onclone: function (doc) {
-          var sc = doc.getElementById('scaler');
-          sc.style.transform = 'none'; sc.style.height = H + 'px';
-        }
-      });
-      var blob = await new Promise(function (res) { canvas.toBlob(res, 'image/png'); });
-      var name = 'mobile-court-' + theme + '-vibe.png';
-      var dl = null;
-      try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) {}
-      if (dl) { await dl.save({ filename: name, data: blob }); say('ডাউনলোড সম্পন্ন।'); }
-      else {
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-        document.body.appendChild(a); a.click(); a.remove(); say('ডাউনলোড সম্পন্ন।');
-      }
-    } catch (e) {
-      say(e && e.code === 'declined' ? 'ডাউনলোড বাতিল করা হয়েছে।' : 'ডাউনলোড করা যায়নি, আবার চেষ্টা করুন।');
+function makeDiv(className, text) {
+  const el = document.createElement('div');
+  el.className = className;
+  el.textContent = text;
+  return el;
+}
+
+// ফাইল আপলোডের একটি সারি তৈরি করে (লেবেল + ফাইল বাছাই + মুছুন বোতাম)
+function makeUploader(labelText, onLoad, onClear) {
+  const row = document.createElement('div');
+  row.className = 'flex items-center gap-2 text-sm';
+  row.innerHTML = `<span class="w-28 shrink-0">${labelText}</span>
+    <input type="file" accept="image/*" class="min-w-0 flex-1 text-xs">
+    <button class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1.5 shrink-0">মুছুন</button>`;
+  const input = row.querySelector('input');
+  input.onchange = () => {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = () => onLoad(reader.result);
+    reader.readAsDataURL(input.files[0]);
+  };
+  row.querySelector('button').onclick = () => { input.value = ''; onClear(); };
+  return row;
+}
+
+function makeImg(src, className) {
+  const img = document.createElement('img');
+  img.src = src;
+  img.className = className;
+  return img;
+}
+
+// ---------- সেকশন ১: হেডার ও লগো ----------
+const logoLeft = $('logoLeft'), logoRight = $('logoRight');
+const defaultLogoLeft = logoLeft.innerHTML, defaultLogoRight = logoRight.innerHTML;
+
+function setLogo(box, defaultHtml, src) {
+  box.innerHTML = defaultHtml;
+  if (src) { box.innerHTML = ''; box.appendChild(makeImg(src, 'max-w-full max-h-full object-contain')); }
+}
+$('logoUploads').append(
+  makeUploader('বাম লগো', src => setLogo(logoLeft, defaultLogoLeft, src), () => setLogo(logoLeft, defaultLogoLeft, null)),
+  makeUploader('ডান লগো', src => setLogo(logoRight, defaultLogoRight, src), () => setLogo(logoRight, defaultLogoRight, null))
+);
+
+function renderDate() {
+  const value = $('dateInput').value.trim();
+  $('dateChip').textContent = value ? 'তারিখ: ' + value : '';
+  $('dateChip').classList.toggle('hidden', !value);
+}
+$('dateInput').oninput = renderDate;
+
+// ---------- সেকশন ২: টেক্সট ফিল্ড ----------
+const fields = [
+  { label: 'আইনের নাম', value: 'মাদক দ্রব্য নিয়ন্ত্রণ আইন ২০১৮ এর ৩৬ (০৫)', size: 34 },
+  { label: 'দণ্ডের পরিমাণ', value: '১০০ টাকা ও (০৩) তিন মাসের বিনাশ্রম কারাদণ্ড', size: 34 },
+  { label: 'স্থান', value: 'দেলদুয়ার উপজেলা পরিষদ', size: 34 },
+  { label: 'অপরাধের বিবরণ', value: 'অদ্য ২৫/১১/২০২৬ তারিখ রাত ৯:০০ ঘটিকার সময় ঘাটাইল উপজেলাধীন দেওপাড় ইউনিয়নের গজারিয়া বিলে অবৈধভাবে ট্রেজার মেশিন দিয়ে বালি ও মাটি উত্তোলনের অপরাধে।', size: 30 }
+];
+
+// মানের লেখার জন্য ৭টি রঙ
+const textColors = [
+  { name: 'কালো', hex: '#0f172a' },
+  { name: 'লাল', hex: '#b91c1c' },
+  { name: 'সবুজ', hex: '#15803d' },
+  { name: 'নীল', hex: '#1d4ed8' },
+  { name: 'কমলা', hex: '#ea580c' },
+  { name: 'বেগুনি', hex: '#7e22ce' },
+  { name: 'টিল', hex: '#0f766e' }
+];
+
+// কার্ডে ফিল্ড আঁকে। মান খালি হলে ফিল্ড বাদ।
+function renderFields() {
+  const box = $('textSection');
+  box.innerHTML = '';
+  fields.filter(f => f.value.trim()).forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'flex items-stretch gap-3';
+
+    if (f.label.trim()) {
+      const color = f.color || textColors[0].hex;
+      const label = makeDiv('w-[290px] shrink-0 px-4 py-2 flex items-center font-semibold bg-white border-l-8', f.label);
+      label.dataset.t = 'border';
+      label.style.fontSize = f.size + 'px';
+      label.style.color = color;
+      const colon = makeDiv('flex items-center font-bold', ':');
+      colon.style.color = color;
+      row.append(label, colon);
     }
-    btn.disabled = false;
+    const value = makeDiv('flex-1 px-4 py-2 font-medium text-slate-900 whitespace-pre-line', f.value);
+    value.dataset.t = 'soft';
+    value.style.fontSize = f.size + 'px';
+    value.style.color = f.color || textColors[0].hex;
+    row.append(value);
+    box.append(row);
   });
-})();
+  box.classList.toggle('hidden', box.children.length === 0);
+  applyTheme();
+}
+
+// বাম প্যানেলের ফিল্ড এডিটর
+function buildFieldEditor() {
+  const editor = $('fieldEditor');
+  editor.innerHTML = '';
+  const inputClass = 'border border-slate-300 px-2 py-1.5 text-sm bg-white';
+
+  fields.forEach((f, index) => {
+    const card = document.createElement('div');
+    card.className = 'border border-slate-200 bg-slate-50 p-3 mb-3';
+    card.innerHTML = `
+      <div class="flex gap-2">
+        <input data-k="label" placeholder="ফিল্ডের নাম" class="${inputClass} flex-1 min-w-0">
+        <input data-k="size" type="number" min="14" max="90" step="2" title="ফন্ট সাইজ" class="${inputClass} w-16">
+        <button data-del class="px-3 bg-slate-800 text-white font-bold">×</button>
+      </div>
+      <textarea data-k="value" rows="2" placeholder="ফিল্ডের মান" class="${inputClass} w-full mt-2"></textarea>
+      <div data-colors class="flex items-center gap-1.5 mt-2"><span class="text-xs text-slate-500 mr-1">রঙ</span></div>`;
+
+    card.querySelectorAll('[data-k]').forEach(input => {
+      input.value = f[input.dataset.k];
+      input.oninput = () => {
+        f[input.dataset.k] = input.dataset.k === 'size' ? (Number(input.value) || 30) : input.value;
+        renderFields();
+      };
+    });
+    card.querySelector('[data-del]').onclick = () => { fields.splice(index, 1); buildFieldEditor(); renderFields(); };
+
+    // রঙ বাছাইয়ের ৭টি বাটন
+    const colorBox = card.querySelector('[data-colors]');
+    const markColors = () => colorBox.querySelectorAll('button').forEach(b => {
+      const active = b.dataset.hex === (f.color || textColors[0].hex);
+      b.className = 'w-6 h-6 border-2 ' + (active ? 'border-slate-900' : 'border-slate-200');
+    });
+    textColors.forEach(c => {
+      const swatch = document.createElement('button');
+      swatch.title = c.name;
+      swatch.dataset.hex = c.hex;
+      swatch.style.backgroundColor = c.hex;
+      swatch.onclick = () => { f.color = c.hex; markColors(); renderFields(); };
+      colorBox.append(swatch);
+    });
+    markColors();
+    editor.append(card);
+  });
+}
+$('addField').onclick = () => {
+  fields.push({ label: '', value: '', size: 32 });
+  buildFieldEditor();
+};
+
+// ---------- সেকশন ৩: ছবি ----------
+const images = [null, null, null, null];
+
+// ছবির সংখ্যা অনুযায়ী গ্রিড লেআউট
+const gridLayouts = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-2 grid-rows-2', 4: 'grid-cols-2 grid-rows-2' };
+
+function renderImages() {
+  const list = images.filter(Boolean);
+  // ছবি না থাকলে টেক্সট অংশ পুরো খালি জায়গা নিয়ে সমানভাবে ছড়িয়ে বসে
+  const noImages = list.length === 0;
+  const textBox = $('textSection');
+  textBox.classList.toggle('flex-1', noImages);
+  textBox.classList.toggle('justify-evenly', noImages);
+  textBox.classList.toggle('shrink-0', !noImages);
+  const grid = $('imageGrid');
+  grid.innerHTML = '';
+  $('imageSection').classList.toggle('hidden', list.length === 0);
+  if (list.length === 0) return;
+
+  grid.className = 'grid h-full gap-3 ' + gridLayouts[list.length];
+  list.forEach((src, i) => {
+    const tile = document.createElement('div');
+    tile.dataset.t = 'border';
+    // ৩টি ছবি হলে প্রথমটি ওপরের সারিতে পুরো প্রস্থে
+    tile.className = 'relative overflow-hidden min-h-0 border-2' + (list.length === 3 && i === 0 ? ' col-span-2' : '');
+    tile.append(makeImg(src, 'absolute inset-0 w-full h-full object-cover'));
+    grid.append(tile);
+  });
+  applyTheme();
+}
+for (let i = 0; i < 4; i++) {
+  $('imageUploads').append(makeUploader('ছবি ' + (i + 1), src => { images[i] = src; renderImages(); }, () => { images[i] = null; renderImages(); }));
+}
+
+// ---------- ব্যাকগ্রাউন্ড ছবি ----------
+function renderBackground(src) {
+  if (src) $('bgImage').src = src; else $('bgImage').removeAttribute('src');
+  $('bgImage').classList.toggle('hidden', !src);
+  $('bgOverlay').classList.toggle('hidden', !src);
+}
+$('bgUpload').append(makeUploader('ব্যাকগ্রাউন্ড ছবি', renderBackground, () => renderBackground(null)));
+
+// ---------- সেকশন ৪: ফুটার ----------
+function renderFooterText() {
+  const box = $('footerText');
+  box.innerHTML = '';
+  $('footerInput').value.split('\n').filter(l => l.trim()).forEach((line, i) => {
+    box.append(makeDiv(i === 0 ? 'text-2xl font-bold leading-tight' : 'text-base font-medium leading-tight', line));
+  });
+  updateDivider();
+}
+function renderFooterLogo(src) {
+  const box = $('footerLogo');
+  box.innerHTML = '';
+  if (src) box.append(makeImg(src, 'max-w-full max-h-full object-contain'));
+  box.classList.toggle('hidden', !src);
+  box.classList.toggle('flex', !!src);
+  updateDivider();
+}
+function updateDivider() {
+  const hasLogo = !$('footerLogo').classList.contains('hidden');
+  const hasText = $('footerText').children.length > 0;
+  $('footerDivider').classList.toggle('hidden', !(hasLogo && hasText));
+}
+$('footerLogoUpload').append(makeUploader('ফুটার লগো', renderFooterLogo, () => renderFooterLogo(null)));
+$('footerInput').oninput = renderFooterText;
+
+// ---------- প্রিভিউ স্কেল ----------
+const CARD_W = 1080, CARD_H = 1350;
+const stage = $('stage'), scaler = $('scaler');
+scaler.style.transformOrigin = 'top center';
+
+function fitPreview() {
+  let scale = Math.min(1, (stage.clientWidth || window.innerWidth - 32) / CARD_W);
+  if (window.innerWidth >= 1024) scale = Math.min(scale, (window.innerHeight - 120) / CARD_H);
+  scaler.style.transform = 'scale(' + scale + ')';
+  scaler.style.width = CARD_W + 'px';
+  scaler.style.height = (CARD_H * scale) + 'px';
+}
+window.addEventListener('resize', fitPreview);
+if (window.ResizeObserver) new ResizeObserver(fitPreview).observe(stage);
+
+// ---------- ডাউনলোড ----------
+$('downloadBtn').onclick = async function () {
+  const btn = this, status = $('statusMsg');
+  if (!window.html2canvas) { status.textContent = 'লাইব্রেরি লোড হয়নি, ইন্টারনেট সংযোগ দেখুন।'; return; }
+  btn.disabled = true;
+  status.textContent = 'ছবি তৈরি হচ্ছে...';
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await html2canvas($('card'), {
+      scale: 1, useCORS: true, backgroundColor: null, width: CARD_W, height: CARD_H, windowWidth: CARD_W + 600,
+      onclone: doc => {
+        const s = doc.getElementById('scaler');
+        s.style.transform = 'none';
+        s.style.height = CARD_H + 'px';
+      }
+    });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const filename = 'mobile-court-' + currentTheme + '.png';
+
+    // Claude-এর প্রকাশিত পেজে downloads ক্ষমতা থাকলে সেটা, নইলে সাধারণ ডাউনলোড লিংক
+    let saver = null;
+    try { saver = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) {}
+    if (saver) {
+      await saver.save({ filename: filename, data: blob });
+    } else {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    status.textContent = 'ডাউনলোড সম্পন্ন।';
+  } catch (e) {
+    status.textContent = (e && e.code === 'declined') ? 'ডাউনলোড বাতিল করা হয়েছে।' : 'ডাউনলোড করা যায়নি, আবার চেষ্টা করুন।';
+  }
+  btn.disabled = false;
+};
+
+// ---------- ডেভেলপার মডাল ----------
+const devModal = $('devModal');
+const toggleDevModal = open => {
+  devModal.classList.toggle('hidden', !open);
+  devModal.classList.toggle('flex', open);
+};
+$('devBtn').onclick = () => toggleDevModal(true);
+$('devClose').onclick = () => toggleDevModal(false);
+devModal.onclick = e => { if (e.target === devModal) toggleDevModal(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDevModal(false); });
+
+// ---------- শুরু ----------
+buildThemeButtons();
+buildFieldEditor();
+renderDate();
+renderFields();
+renderFooterText();
+renderImages();
+applyTheme();
+fitPreview();
 </script>
 </body>
 </html>
