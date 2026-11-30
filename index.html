@@ -6,9 +6,15 @@
 <title>মোবাইল কোর্ট ফটো জেনারেটর</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
-<body class="font-['Noto_Serif_Bengali',serif] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]">
+<style>
+  @font-face {
+    font-family: 'july_regular';
+    src: url('resources/fonts/july_regular.ttf');
+  }
+</style>
+<!-- <body class="font-['Noto_Serif_Bengali',serif] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]"> -->
+  <body class="font-['july_regular'] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]"></body>
 
 <!-- অ্যাপ হেডার -->
 <header class="sticky top-0 z-20 h-[72px] flex items-center justify-between px-4 lg:px-6 bg-white border-b border-slate-200 shadow-sm">
@@ -19,26 +25,24 @@
       <div class="hidden sm:block text-xs text-slate-500 truncate">সরকারি মোবাইল কোর্ট কার্যক্রম প্রচারের ফটোকার্ড তৈরির টুল</div>
     </div>
   </div>
-  <button id="devBtn" class="text-xs sm:text-sm text-slate-500 hover:text-slate-900 shrink-0 ml-3">Developed by <span class="font-semibold text-slate-900 underline">Rimon</span></button>
+  <button id="devBtn" class="text-xs sm:text-sm text-slate-500 hover:text-slate-900 shrink-0 ml-3">Developed by <span class="font-semibold text-slate-900 underline">আপনার নাম</span></button>
 </header>
 
 <!-- ডেভেলপার তথ্যের ছোট মডাল -->
 <div id="devModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4">
-  <div class="w-full max-w-[720px] bg-white border-t-4 border-green-600 p-5 shadow-xl">
+  <div class="w-full max-w-[340px] bg-white border-t-4 border-green-600 p-5 shadow-xl">
     <div class="flex items-start justify-between">
       <div>
         <div class="text-xs text-slate-500">Developed by</div>
-        <div class="text-lg font-bold">Rimon Mahamud Rony</div>
-        <div class="text-md text-blue-700 ">
-          Technical Lead @<a href="https://devstellixsoft.com/" target="_blank" class="text-green-800 hover:underline">Devstellix</a>
-        </div>
+        <div class="text-lg font-bold">আপনার নাম</div>
+        <div class="text-sm text-slate-600">পদবি, প্রতিষ্ঠানের নাম</div>
       </div>
       <button id="devClose" class="text-2xl leading-none text-slate-500 hover:text-slate-900">×</button>
     </div>
     <div class="mt-4 pt-3 border-t border-slate-200 space-y-2 text-sm">
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">Mobile</span><span>01862117112</span></div>
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">Email</span><span>devstellix@gmail.com</span></div>
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-blue-500">Website</span><span class="text-blue-500">www.devstellixsoft.com</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">মোবাইল</span><span>01XXXXXXXXX</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ইমেইল</span><span>example@email.com</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ওয়েবসাইট</span><span>www.example.com</span></div>
     </div>
   </div>
 </div>
@@ -88,7 +92,7 @@
 
           <!-- সেকশন ১: হেডার -->
           <div class="relative px-10 pt-10 pb-6 h-[240px] flex items-center justify-between shrink-0">
-            <div id="dateChip" data-t="soft" class="absolute top-4 right-8 px-3 py-1 text-2xl font-semibold text-slate-900 whitespace-nowrap"></div>
+            <div id="dateChip" data-t="soft" class="absolute top-4 right-8 px-3 py-1 text-base font-semibold text-slate-900 whitespace-nowrap"></div>
 
             <div id="logoLeft" data-t="headText" class="w-28 h-28 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="4">
@@ -99,8 +103,8 @@
 
             <div class="flex-1 flex flex-col items-center text-center">
               <div data-t="headText" class="text-xl font-bold leading-snug">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
-              <div data-t="dark" class="mt-3 px-6 py-1 text-2xl font-semibold text-white leading-snug rounded-md">জেলা ম্যাজিস্ট্রেসি কর্তৃক পরিচালিত</div>
-              <div data-t="plate" class="mt-3 px-8 py-2 text-5xl font-extrabold leading-tight whitespace-nowrap">মোবাইল কোর্ট</div>
+              <div data-t="dark" class="mt-3 px-6 py-1 text-3xl text-white leading-snug">জেলা ম্যাজিস্ট্রেসি, টাঙ্গাইল</div>
+              <div data-t="plate" class="mt-3 px-8 py-2 text-5xl font-extrabold leading-tight whitespace-nowrap rounded-full">মোবাইল কোর্ট</div>
             </div>
 
             <div id="logoRight" data-t="headText" class="w-28 h-28 shrink-0 flex items-center justify-center">
@@ -426,23 +430,157 @@ function fitPreview() {
 window.addEventListener('resize', fitPreview);
 if (window.ResizeObserver) new ResizeObserver(fitPreview).observe(stage);
 
+// কার্ডকে PNG ব্লবে রূপান্তর করে।
+// কোনো বাইরের লাইব্রেরি নয়: কার্ডের প্রতিটি এলিমেন্টের জায়গা, রং ও লেখা ব্রাউজার থেকে পড়ে সরাসরি canvas-এ আঁকা হয়।
+// লেখা আঁকা হয় পেজে লোড হওয়া একই Noto Serif Bengali ফন্ট দিয়ে, তাই প্রিভিউর সাথে হুবহু মিলে যায়।
+async function renderCardToBlob() {
+  const card = $('card');
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_W;
+  canvas.height = CARD_H;
+  const ctx = canvas.getContext('2d');
+
+  // সব ওজনের ফন্ট লোড হয়েছে কিনা নিশ্চিত করা
+  await Promise.all(['400', '500', '600', '700', '800'].map(weight =>
+    document.fonts.load(weight + ' 30px "Noto Serif Bengali"', 'অআকখগ০১২৩')
+  ));
+  await document.fonts.ready;
+
+  // প্রিভিউ ছোট করে দেখানো হয়, তাই স্ক্রিনের মাপকে ১০৮০x১৩৫০ মাপে ফিরিয়ে নেওয়া হয়
+  const cardBox = card.getBoundingClientRect();
+  const scale = cardBox.width / CARD_W;
+  const toCard = r => ({ x: (r.left - cardBox.left) / scale, y: (r.top - cardBox.top) / scale, w: r.width / scale, h: r.height / scale });
+  const hasColor = c => c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)';
+
+  // ব্যাকগ্রাউন্ড রং
+  function paintBackground(cs, b) {
+    if (!hasColor(cs.backgroundColor)) return;
+    const radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    ctx.fillStyle = cs.backgroundColor;
+    ctx.beginPath();
+    if (radius > 0 && ctx.roundRect) ctx.roundRect(b.x, b.y, b.w, b.h, radius);
+    else ctx.rect(b.x, b.y, b.w, b.h);
+    ctx.fill();
+  }
+
+  // চার পাশের বর্ডার
+  function paintBorders(cs, b) {
+    const top = parseFloat(cs.borderTopWidth) || 0, bottom = parseFloat(cs.borderBottomWidth) || 0;
+    const left = parseFloat(cs.borderLeftWidth) || 0, right = parseFloat(cs.borderRightWidth) || 0;
+    if (top)    { ctx.fillStyle = cs.borderTopColor;    ctx.fillRect(b.x, b.y, b.w, top); }
+    if (bottom) { ctx.fillStyle = cs.borderBottomColor; ctx.fillRect(b.x, b.y + b.h - bottom, b.w, bottom); }
+    if (left)   { ctx.fillStyle = cs.borderLeftColor;   ctx.fillRect(b.x, b.y, left, b.h); }
+    if (right)  { ctx.fillStyle = cs.borderRightColor;  ctx.fillRect(b.x + b.w - right, b.y, right, b.h); }
+  }
+
+  // <img>: object-fit (cover / contain) মেনে আঁকা
+  async function paintImage(img, cs, b) {
+    try { await img.decode(); } catch (e) {}
+    if (!img.naturalWidth) return;
+    const fitCover = cs.objectFit === 'cover', fitContain = cs.objectFit === 'contain';
+    let w = b.w, h = b.h;
+    if (fitCover || fitContain) {
+      const ratio = (fitCover ? Math.max : Math.min)(b.w / img.naturalWidth, b.h / img.naturalHeight);
+      w = img.naturalWidth * ratio;
+      h = img.naturalHeight * ratio;
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(b.x, b.y, b.w, b.h);
+    ctx.clip();
+    ctx.drawImage(img, b.x + (b.w - w) / 2, b.y + (b.h - h) / 2, w, h);
+    ctx.restore();
+  }
+
+  // <svg> লোগো: currentColor-কে আসল রঙে বদলে ছবি হিসেবে আঁকা
+  async function paintSvg(svg, cs, b) {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', b.w);
+    clone.setAttribute('height', b.h);
+    const markup = clone.outerHTML.replace(/currentColor/g, cs.color);
+    const img = new Image();
+    await new Promise(resolve => {
+      img.onload = resolve;
+      img.onerror = resolve;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+    });
+    ctx.drawImage(img, b.x, b.y, b.w, b.h);
+  }
+
+  // লেখা: ব্রাউজার প্রতিটি অক্ষর কোথায় বসিয়েছে সেটা পড়ে লাইন ধরে ধরে আঁকা
+  function paintText(node, cs) {
+    const text = node.textContent;
+    if (!text.trim()) return;
+    ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    ctx.fillStyle = cs.color;
+    ctx.textBaseline = 'alphabetic';
+    const metrics = ctx.measureText('অ');
+    const ascent = metrics.fontBoundingBoxAscent !== undefined ? metrics.fontBoundingBoxAscent : metrics.actualBoundingBoxAscent;
+
+    const range = document.createRange();
+    let line = '', lineTop = null, lineLeft = 0;
+    const drawLine = () => {
+      if (line.trim()) ctx.fillText(line, lineLeft, lineTop + ascent);
+      line = '';
+    };
+    for (let i = 0; i < text.length; i++) {
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      const rects = range.getClientRects();
+      if (!rects.length) continue;
+      const r = toCard(rects[0]);
+      if (lineTop === null || Math.abs(r.y - lineTop) > 3) { // নতুন লাইন শুরু
+        drawLine();
+        lineTop = r.y;
+        lineLeft = r.x;
+      }
+      line += text[i];
+    }
+    drawLine();
+  }
+
+  // এলিমেন্টটি এবং তার ভেতরের সবকিছু ক্রমানুসারে আঁকে
+  async function paintElement(el, parentAlpha) {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    const b = toCard(el.getBoundingClientRect());
+    const alpha = parentAlpha * parseFloat(cs.opacity);
+    const tag = el.tagName.toLowerCase();
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    if (cs.overflow !== 'visible') {
+      ctx.beginPath();
+      ctx.rect(b.x, b.y, b.w, b.h);
+      ctx.clip();
+    }
+    paintBackground(cs, b);
+    paintBorders(cs, b);
+
+    if (tag === 'img') await paintImage(el, cs, b);
+    else if (tag === 'svg') await paintSvg(el, cs, b);
+    else {
+      for (const child of el.childNodes) {
+        if (child.nodeType === 1) await paintElement(child, alpha);
+        else if (child.nodeType === 3) paintText(child, cs);
+      }
+    }
+    ctx.restore();
+  }
+
+  await paintElement(card, 1);
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
 // ---------- ডাউনলোড ----------
 $('downloadBtn').onclick = async function () {
   const btn = this, status = $('statusMsg');
-  if (!window.html2canvas) { status.textContent = 'লাইব্রেরি লোড হয়নি, ইন্টারনেট সংযোগ দেখুন।'; return; }
   btn.disabled = true;
   status.textContent = 'ছবি তৈরি হচ্ছে...';
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const canvas = await html2canvas($('card'), {
-      scale: 1, useCORS: true, backgroundColor: null, width: CARD_W, height: CARD_H, windowWidth: CARD_W + 600,
-      onclone: doc => {
-        const s = doc.getElementById('scaler');
-        s.style.transform = 'none';
-        s.style.height = CARD_H + 'px';
-      }
-    });
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const blob = await renderCardToBlob();
     const filename = 'mobile-court-' + currentTheme + '.png';
 
     // Claude-এর প্রকাশিত পেজে downloads ক্ষমতা থাকলে সেটা, নইলে সাধারণ ডাউনলোড লিংক
