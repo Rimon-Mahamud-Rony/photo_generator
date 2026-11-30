@@ -10,11 +10,10 @@
 <style>
   @font-face {
     font-family: 'july_regular';
-    src: url('resources/fonts/july_regular.ttf');
+    src: url('resources/fonts/july_regular.ttf') format('truetype');
   }
 </style>
-<!-- <body class="font-['Noto_Serif_Bengali',serif] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]"> -->
-  <body class="font-['july_regular'] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]"></body>
+<body class="font-['july_regular'] bg-slate-100 text-slate-900 pt-[env(safe-area-inset-top,0px)]">
 
 <!-- অ্যাপ হেডার -->
 <header class="sticky top-0 z-20 h-[72px] flex items-center justify-between px-4 lg:px-6 bg-white border-b border-slate-200 shadow-sm">
@@ -25,24 +24,24 @@
       <div class="hidden sm:block text-xs text-slate-500 truncate">সরকারি মোবাইল কোর্ট কার্যক্রম প্রচারের ফটোকার্ড তৈরির টুল</div>
     </div>
   </div>
-  <button id="devBtn" class="text-xs sm:text-sm text-slate-500 hover:text-slate-900 shrink-0 ml-3">Developed by <span class="font-semibold text-slate-900 underline">আপনার নাম</span></button>
+  <button id="devBtn" class="text-xs sm:text-sm text-slate-500 hover:text-slate-900 shrink-0 ml-3">Developed by <span class="font-semibold text-slate-900 underline">Rimon</span></button>
 </header>
 
 <!-- ডেভেলপার তথ্যের ছোট মডাল -->
 <div id="devModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4">
-  <div class="w-full max-w-[340px] bg-white border-t-4 border-green-600 p-5 shadow-xl">
+  <div class="w-full max-w-[720px] bg-white border-t-4 border-green-600 p-5 shadow-xl">
     <div class="flex items-start justify-between">
       <div>
         <div class="text-xs text-slate-500">Developed by</div>
-        <div class="text-lg font-bold">আপনার নাম</div>
-        <div class="text-sm text-slate-600">পদবি, প্রতিষ্ঠানের নাম</div>
+        <div class="text-lg font-bold">Rimon Mahamud Rony</div>
+        <div class="text-sm text-slate-600">Technical Lead @<a href="https://www.devstellixsoft.com" target="_blank" class="text-blue-500 hover:underline">Devstellix</a></div>
       </div>
       <button id="devClose" class="text-2xl leading-none text-slate-500 hover:text-slate-900">×</button>
     </div>
     <div class="mt-4 pt-3 border-t border-slate-200 space-y-2 text-sm">
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">মোবাইল</span><span>01XXXXXXXXX</span></div>
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ইমেইল</span><span>example@email.com</span></div>
-      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ওয়েবসাইট</span><span>www.example.com</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">মোবাইল</span><span>01862117112</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ইমেইল</span><span>devstellix@email.com</span></div>
+      <div class="flex gap-2"><span class="w-16 shrink-0 text-slate-500">ওয়েবসাইট</span><span>www.devstellixsoft.com</span></div>
     </div>
   </div>
 </div>
@@ -92,7 +91,7 @@
 
           <!-- সেকশন ১: হেডার -->
           <div class="relative px-10 pt-10 pb-6 h-[240px] flex items-center justify-between shrink-0">
-            <div id="dateChip" data-t="soft" class="absolute top-4 right-8 px-3 py-1 text-base font-semibold text-slate-900 whitespace-nowrap"></div>
+            <!-- তারিখ আলাদা কম্পোনেন্টে সরানো হয়েছে (নিচে "তারিখ কম্পোনেন্ট" দেখুন) -->
 
             <div id="logoLeft" data-t="headText" class="w-28 h-28 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="4">
@@ -102,8 +101,8 @@
             </div>
 
             <div class="flex-1 flex flex-col items-center text-center">
-              <div data-t="headText" class="text-xl font-bold leading-snug">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
-              <div data-t="dark" class="mt-3 px-6 py-1 text-3xl text-white leading-snug">জেলা ম্যাজিস্ট্রেসি, টাঙ্গাইল</div>
+              <div data-t="headText" class="text-2xl font-bold leading-snug">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+              <div data-t="dark" class="mt-3 px-6 py-1 text-3xl  text-white leading-snug">জেলা ম্যাজিস্ট্রেসি, টাঙ্গাইল</div>
               <div data-t="plate" class="mt-3 px-8 py-2 text-5xl font-extrabold leading-tight whitespace-nowrap rounded-full">মোবাইল কোর্ট</div>
             </div>
 
@@ -118,6 +117,14 @@
             </div>
           </div>
           <div data-t="accent" class="relative h-2 shrink-0"></div>
+
+          <!-- ===== তারিখ কম্পোনেন্ট (স্বাধীন, হেডারের ভেতরে নয়) =====
+             dateBox : অবস্থান ঠিক করে। top-4 = ওপর থেকে ৮পিক্সেল, right-8 = ডান থেকে ৩২পিক্সেল।
+                       বাঁ কোণে আনতে right-8 এর জায়গায় left-8 লিখুন।
+             dateChip: দেখনসুন্দর বক্স। text-xl = লেখার সাইজ, px-4 py-2 = ভেতরের ফাঁক। -->
+        <div id="dateBox" class="absolute top-4 right-8 flex items-center">
+          <div id="dateChip" data-t="soft" class="px-4 py-2 text-4xl font-semibold text-slate-900 whitespace-nowrap"></div>
+        </div>
 
           <!-- সেকশন ২: টেক্সট -->
           <div id="textSection" class="relative px-10 pt-10 pb-6 flex flex-col gap-3 shrink-0"></div>
@@ -243,9 +250,12 @@ $('logoUploads').append(
   makeUploader('ডান লগো', src => setLogo(logoRight, defaultLogoRight, src), () => setLogo(logoRight, defaultLogoRight, null))
 );
 
+// তারিখের আগে যে লেখা বসবে (খালি রাখলে শুধু তারিখ দেখাবে)
+const DATE_PREFIX = 'তারিখ: ';
+
 function renderDate() {
   const value = $('dateInput').value.trim();
-  $('dateChip').textContent = value ? 'তারিখ: ' + value : '';
+  $('dateChip').textContent = value ? DATE_PREFIX + value : '';
   $('dateChip').classList.toggle('hidden', !value);
 }
 $('dateInput').oninput = renderDate;
